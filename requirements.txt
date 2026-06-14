@@ -1,0 +1,4 @@
+PySide6
+# Optional: add testing/tools you use, e.g.
+# pytest
+# black

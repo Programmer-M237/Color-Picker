@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Matching Wheel Interaction Demo — Option A vs Option B</title>
+  <style>
+    body { background:#0f1720; color:#e6eef8; font-family:Segoe UI, Arial; padding:24px; }
+    h1 { font-size:18px; margin-bottom:8px }
+    p { color:#9aa6b2 }
+    .stage { margin-top:18px }
+    .note { color:#9aa6b2; font-size:13px }
+    .open { color:#7cc3ff }
+  </style>
+</head>
+<body>
+  <h1>Matching Wheel Interaction Demo</h1>
+  <p class="note">This static demonstration compares the two behaviors when the user clicks a hue on the wheel.</p>
+
+  <svg width="980" height="420" viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg">
+    <!-- Background panels -->
+    <rect x="18" y="18" width="460" height="380" rx="8" fill="#111418" stroke="#25303a"/>
+    <rect x="502" y="18" width="460" height="380" rx="8" fill="#111418" stroke="#25303a"/>
+
+    <!-- Titles -->
+    <text x="240" y="44" text-anchor="middle" fill="#dbe9ff" font-size="16" font-weight="700">Option A — Switch to Fixed Family (Predictable)</text>
+    <text x="740" y="44" text-anchor="middle" fill="#dbe9ff" font-size="16" font-weight="700">Option B — Auto-select Best Scheme (Exploratory)</text>
+
+    <!-- Wheel (simplified) left -->
+    <g transform="translate(120,120)">
+      <circle cx="0" cy="0" r="90" fill="#0b1220" stroke="#2b3942"/>
+      <!-- 12 segments -->
+      <!-- draw 12 colored dots -->
+      <!-- center click target hue (highlighted) -->
+      <g id="wheelA">
+        <!-- segments positions (every 30deg) -->
+        <!-- draw colored markers -->
+        <!-- highlight base clicked hue at 0deg (right) -->
+        <!-- draw matching line for previous scheme (triad) crossing three points -->
+        <line x1="0" y1="0" x2="64" y2="0" stroke="#7cc3ff" stroke-width="3" stroke-opacity="0.6"/>
+        <circle cx="64" cy="0" r="8" fill="#7cc3ff"/>
+        <line x1="0" y1="0" x2="-32" y2="55" stroke="#7cc3ff" stroke-width="3" stroke-opacity="0.6"/>
+        <circle cx="-32" cy="55" r="8" fill="#7cc3ff"/>
+        <line x1="0" y1="0" x2="-32" y2="-55" stroke="#7cc3ff" stroke-width="3" stroke-opacity="0.6"/>
+        <circle cx="-32" cy="-55" r="8" fill="#7cc3ff"/>
+
+        <!-- user clicked a different hue (top) -->
+        <circle cx="0" cy="-64" r="10" fill="#ffb86b" stroke="#fff3" stroke-width="2"/>
+        <!-- arrow showing behavior -->
+        <path d="M 0 -64 L 160 -104" stroke="#9aa6b2" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      </g>
+
+      <!-- explanatory box -->
+      <rect x="-210" y="120" width="420" height="90" rx="6" fill="#071018" stroke="#23313a"/>
+      <text x="0" y="140" text-anchor="middle" fill="#cbd6df" font-size="12">User clicks the orange hue (top).</text>
+      <text x="0" y="158" text-anchor="middle" fill="#9aa6b2" font-size="12">Option A: since orange is part of a fixed family? No → recenter current scheme on clicked hue.</text>
+    </g>
+
+    <!-- Wheel simplified right (Option B) -->
+    <g transform="translate(620,120)">
+      <circle cx="0" cy="0" r="90" fill="#0b1220" stroke="#2b3942"/>
+
+      <!-- previous scheme lines (square) faint -->
+      <line x1="64" y1="0" x2="0" y2="0" stroke="#7cc3ff" stroke-width="2" stroke-opacity="0.25"/>
+      <line x1="0" y1="0" x2="-64" y2="0" stroke="#7cc3ff" stroke-width="2" stroke-opacity="0.25"/>
+
+      <!-- clicked hue at top again -->
+      <circle cx="0" cy="-64" r="10" fill="#ffb86b" stroke="#fff3" stroke-width="2"/>
+
+      <!-- option B: find candidate schemes and switch to the best (complementary shown) -->
+      <line x1="0" y1="-64" x2="0" y2="64" stroke="#ff7fb6" stroke-width="4"/>
+      <circle cx="0" cy="64" r="8" fill="#ff7fb6"/>
+
+      <rect x="-210" y="120" width="420" height="90" rx="6" fill="#071018" stroke="#23313a"/>
+      <text x="0" y="140" text-anchor="middle" fill="#cbd6df" font-size="12">Option B: Detects candidate harmony sets containing the clicked hue.</text>
+      <text x="0" y="158" text-anchor="middle" fill="#9aa6b2" font-size="12">Automatically switches the active scheme to the best match (e.g., complementary).</text>
+    </g>
+
+    <!-- arrow marker definition -->
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L9,3 z" fill="#9aa6b2"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <div class="stage">
+    <p class="note">How to view: open this file in your browser (double-click or drag into a browser window).</p>
+    <p class="note">File: <span class="open">docs/matching_wheel_demo.html</span></p>
+  </div>
+</body>
+</html>

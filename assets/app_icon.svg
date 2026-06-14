@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Spectrum app icon">
+  <defs>
+    <linearGradient id="tile" x1="32" y1="18" x2="224" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24272b"/>
+      <stop offset="1" stop-color="#101214"/>
+    </linearGradient>
+    <conicGradient id="wheel" cx="128" cy="128">
+      <stop offset="0" stop-color="#ff3b30"/>
+      <stop offset="0.16" stop-color="#ffcc00"/>
+      <stop offset="0.32" stop-color="#34c759"/>
+      <stop offset="0.48" stop-color="#00d2ff"/>
+      <stop offset="0.66" stop-color="#5850ec"/>
+      <stop offset="0.82" stop-color="#ff2d92"/>
+      <stop offset="1" stop-color="#ff3b30"/>
+    </conicGradient>
+    <radialGradient id="softCenter" cx="42%" cy="36%" r="66%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="0.38" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="224" height="224" rx="46" fill="url(#tile)"/>
+  <rect x="18" y="18" width="220" height="220" rx="44" fill="none" stroke="#353a40" stroke-width="4"/>
+
+  <g filter="url(#shadow)">
+    <circle cx="118" cy="120" r="72" fill="url(#wheel)"/>
+    <circle cx="118" cy="120" r="42" fill="#16191b"/>
+    <circle cx="118" cy="120" r="72" fill="url(#softCenter)"/>
+    <circle cx="118" cy="120" r="72" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4"/>
+  </g>
+
+  <g transform="rotate(-42 152 154)">
+    <rect x="142" y="72" width="28" height="112" rx="14" fill="#f7f8fb"/>
+    <rect x="147" y="78" width="18" height="96" rx="9" fill="#d7dce5"/>
+    <path d="M142 166h28l-8 35c-1 5-4 8-8 8s-7-3-8-8z" fill="#f7f8fb"/>
+    <rect x="138" y="62" width="36" height="26" rx="13" fill="#5850ec"/>
+    <rect x="145" y="69" width="22" height="12" rx="6" fill="#00d2ff"/>
+  </g>
+
+  <circle cx="169" cy="178" r="11" fill="#ffffff"/>
+  <circle cx="169" cy="178" r="6" fill="#00d2ff"/>
+</svg>
